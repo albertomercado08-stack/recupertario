@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesión de Tutoría: El proceso familiar boliviano desde la demanda hasta la casación | Ley N.º 603</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Cinzel, Inter & Merriweather -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #1e293b;
+        }
+
+        .font-serif-title { font-family: 'Cinzel', serif; }
+        .font-academic { font-family: 'Merriweather', Georgia, serif; }
+
+        /* Contenedor Principal 16:9 sobre Blanco Puro */
+        #presentation-wrapper {
+            width: 98%;
+            max-width: 1380px;
+            aspect-ratio: 16 / 9;
+            max-height: 90vh;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.14);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .presentation-zone { cursor: none !important; background-color: #ffffff; }
+        .presentation-zone section { background-color: #ffffff !important; }
+
+        /* Transición de Diapositivas */
+        .slide {
+            display: none;
+            opacity: 0;
+            height: 100%;
+            width: 100%;
+        }
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            animation: slideFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateX(16px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Entradas escalonadas */
+        .slide.active .anim-item {
+            opacity: 0;
+            animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .slide.active .delay-1 { animation-delay: 0.05s; }
+        .slide.active .delay-2 { animation-delay: 0.12s; }
+        .slide.active .delay-3 { animation-delay: 0.19s; }
+        .slide.active .delay-4 { animation-delay: 0.26s; }
+        .slide.active .delay-5 { animation-delay: 0.33s; }
+
+        @keyframes riseIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Movimiento sutil en su propio lugar para piezas de ajedrez */
+        @keyframes chessHover {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+        .chess-in-place    { animation: chessHover 3.4s ease-in-out infinite; }
+        .chess-in-place-d1 { animation: chessHover 3.4s ease-in-out 0.35s infinite; }
+        .chess-in-place-d2 { animation: chessHover 3.4s ease-in-out 0.70s infinite; }
+        .chess-in-place-d3 { animation: chessHover 3.4s ease-in-out 1.05s infinite; }
+        .chess-in-place-d4 { animation: chessHover 3.4s ease-in-out 1.40s infinite; }
+        .chess-in-place-d5 { animation: chessHover 3.4s ease-in-out 1.75s infinite; }
+
+        /* Rotación continua para engranajes */
+        @keyframes spinCW {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spinCCW {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .gear-cw {
+            animation: spinCW 24s linear infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .gear-ccw {
+            animation: spinCCW 20s linear infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        /* Iconos con movimiento suave */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-float { animation: gentleFloat 2.8s ease-in-out infinite; }
+
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(6deg); }
+        }
+        .animate-sway { animation: gentleSway 3.1s ease-in-out infinite; transform-origin: center; }
+
+        @keyframes softScale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .animate-icon-pulse { animation: softScale 2.4s ease-in-out infinite; }
+
+        /* Líneas segmentadas en movimiento */
+        @keyframes flowDash {
+            to { stroke-dashoffset: -28; }
+        }
+        .flow-line {
+            stroke-dasharray: 6 5;
+            animation: flowDash 1.15s linear infinite;
+        }
+        .flow-line-fast {
+            stroke-dasharray: 4 4;
+            animation: flowDash 0.85s linear infinite;
+        }
+
+        /* Tarjetas interactivas */
+        .motion-block {
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .motion-block:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.14);
+        }
+
+        /* Degradado de Carátula */
+        .cover-title-gradient {
+            background: linear-gradient(135deg, #0f4c81 0%, #0f766e 52%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Paleta Pastel Limpia */
+        .pastel-sky    { background-color: #eef7fd; border-color: #bae6fd; }
+        .pastel-teal   { background-color: #ecf9f8; border-color: #99f6e4; }
+        .pastel-mint   { background-color: #edf9f2; border-color: #bbf7d0; }
+        .pastel-sand   { background-color: #fef9e8; border-color: #fde68a; }
+        .pastel-peach  { background-color: #fff3eb; border-color: #fed7aa; }
+        .pastel-coral  { background-color: #fff1f2; border-color: #fecdd3; }
+        .pastel-indigo { background-color: #f1f5fe; border-color: #c7d2fe; }
+        .pastel-violet { background-color: #f7f2fe; border-color: #e9d5ff; }
+        .pastel-slate  { background-color: #f8fafc; border-color: #cbd5e1; }
+
+        /* Cintas de Artículos Literales */
+        .article-strip {
+            background-color: #ffffff;
+            border-left: 4px solid #0f4c81;
+            border-top: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+        .article-quote {
+            font-family: 'Merriweather', Georgia, serif;
+            color: #334155;
+            font-style: italic;
+        }
+
+        /* Pregunta / Reflexión */
+        .debate-ribbon {
+            background: linear-gradient(90deg, #fef3c7 0%, #fffbeb 100%);
+            border-left: 4px solid #b45309;
+            color: #78350f;
+            padding: 0.42rem 0.85rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        /* Puntero Láser Rojo */
+        #laser-pointer {
+            position: fixed;
+            width: 9px;
+            height: 9px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 12px 4px rgba(239, 68, 68, 0.72), 0 0 24px 9px rgba(239, 68, 68, 0.35);
+            transition: opacity 0.12s ease;
+            opacity: 0;
+        }
+
+        /* Exportación a PDF */
+        @media print {
+            @page { size: landscape; margin: 0; }
+            body, html { height: auto !important; overflow: visible !important; background-color: #ffffff !important; }
+            header, #controls-bar, #laser-pointer { display: none !important; }
+            #presentation-wrapper {
+                width: 100% !important; max-width: none !important; height: auto !important; max-height: none !important;
+                aspect-ratio: auto !important; box-shadow: none !important; border: none !important; border-radius: 0 !important;
+            }
+            main { height: auto !important; overflow: visible !important; display: block !important; }
+            .slide {
+                display: flex !important; opacity: 1 !important; transform: none !important; animation: none !important;
+                height: 100vh !important; page-break-after: always; break-after: page; page-break-inside: avoid;
+            }
+            .anim-item { opacity: 1 !important; animation: none !important; }
+            .flow-line, .flow-line-fast, .animate-float, .animate-sway, .animate-icon-pulse,
+            .chess-in-place, .chess-in-place-d1, .chess-in-place-d2, .chess-in-place-d3, .chess-in-place-d4, .chess-in-place-d5,
+            .gear-cw, .gear-ccw { animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="presentation-wrapper">
+        <!-- Puntero Láser -->
+        <div id="laser-pointer"></div>
+
+        <!-- Barra de Progreso Superior -->
+        <div class="w-full bg-slate-100 h-1.5 shrink-0 z-50">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-900 via-teal-600 to-amber-600 transition-all duration-300 w-0"></div>
+        </div>
+
+        <!-- Encabezado Superior -->
+        <header class="w-full h-11 bg-white border-b border-slate-200 px-4 md:px-6 flex items-center justify-between z-40 shrink-0">
+            <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-900 to-teal-700 flex items-center justify-center text-amber-100 shadow-sm">
+                    <i data-lucide="scale" class="w-4 h-4 animate-sway"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-blue-950 block font-serif-title leading-none">Módulo IV · Sesión de Tutoría</span>
+                    <span class="text-[9px] text-slate-500 hidden sm:inline">Posgrado en Derecho de Familia · Ley N.º 603</span>
+                </div>
+            </div>
+
+            <div id="top-slide-title" class="hidden lg:block text-[11px] text-slate-700 font-semibold px-3 py-1 rounded-full bg-slate-50 border border-slate-200 truncate max-w-md">
+                Carátula
+            </div>
+
+            <div class="flex items-center gap-2">
+                <span id="slide-counter" class="text-[11px] font-bold text-slate-500 mr-1">1 / 13</span>
+                <button onclick="window.print()" title="Descargar como PDF" class="px-2 py-1 text-slate-600 hover:text-blue-900 hover:bg-blue-50 border border-slate-200 rounded-md transition-colors flex items-center gap-1">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    <span class="text-[10px] font-bold hidden sm:inline">PDF</span>
+                </button>
+                <button onclick="toggleFullscreen()" title="Pantalla Completa (F)" class="p-1.5 text-slate-600 hover:text-teal-800 hover:bg-slate-100 rounded-md transition-colors">
+                    <i data-lucide="maximize" class="w-3.5 h-3.5" id="fullscreen-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Escenario Principal -->
+        <main class="flex-1 relative w-full overflow-hidden presentation-zone" id="presentation-stage">
+
+            <!-- =========================================================
+                 DIAPOSITIVA 0: CARÁTULA LIMPIA Y ACADÉMICA
+            ========================================================== -->
+            <section class="slide active flex-col items-center justify-between p-0 text-center relative" data-title="Carátula · Sesión de Tutoría">
+                <div class="flex-1 flex flex-col items-center justify-center w-full px-8 pt-5 pb-3 max-w-5xl">
+                    <!-- Emblema Familiar y Jurisdiccional SVG Animado -->
+                    <div class="anim-item delay-1 mb-2.5">
+                        <svg viewBox="0 0 120 120" class="w-20 h-20 mx-auto">
+                            <circle cx="60" cy="60" r="52" fill="#eef7fd" stroke="#0f766e" stroke-width="2" class="flow-line"/>
+                            <circle cx="60" cy="60" r="42" fill="#0f4c81"/>
+                            <circle cx="60" cy="60" r="36" fill="none" stroke="#fde68a" stroke-width="1.5" stroke-dasharray="4 3"/>
+                            <!-- Balanza estilizada -->
+                            <g class="animate-sway" style="transform-origin: 60px 44px;">
+                                <line x1="60" y1="34" x2="60" y2="82" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="42" y1="82" x2="78" y2="82" stroke="#99f6e4" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="36" y1="46" x2="84" y2="46" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M 36 46 L 29 63 Q 36 70 43 63 Z" fill="#99f6e4" opacity="0.9"/>
+                                <path d="M 84 46 L 77 63 Q 84 70 91 63 Z" fill="#fde68a" opacity="0.9"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="anim-item delay-1 inline-flex items-center gap-2 px-4 py-1 rounded-full border border-teal-200 pastel-teal text-teal-950 text-[10px] tracking-widest uppercase mb-2 font-bold shadow-sm">
+                        <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-teal-800 animate-icon-pulse"></i>
+                        Programa de Posgrado en Derecho de Familia · Módulo IV
+                    </div>
+
+                    <h2 class="anim-item delay-2 text-xs sm:text-sm font-bold tracking-[0.2em] text-amber-700 uppercase mb-2 font-serif-title">
+                        Procedimientos Familiares · Sesión de Tutoría
+                    </h2>
+
+                    <h1 class="anim-item delay-2 text-3xl sm:text-4xl md:text-[2.7rem] font-extrabold tracking-tight font-serif-title mb-3 leading-tight cover-title-gradient">
+                        EL PROCESO FAMILIAR BOLIVIANO<br>DESDE LA DEMANDA HASTA LA CASACIÓN
+                    </h1>
+
+                    <p class="anim-item delay-3 text-xs sm:text-sm text-slate-600 max-w-3xl mb-4">
+                        Estudio normativo, doctrinal y jurisprudencial de la <strong>Ley N.º 603</strong>, Código de las Familias y del Proceso Familiar, a través del <strong>caso transversal Rojas Céspedes</strong>.
+                    </p>
+
+                    <!-- Mapa de Ruta Minimalista (5 Unidades + Cierre conectados) -->
+                    <div class="anim-item delay-4 w-full max-w-3xl">
+                        <svg viewBox="0 0 720 44" class="w-full h-11">
+                            <line x1="60" y1="22" x2="660" y2="22" stroke="#94a3b8" stroke-width="2" class="flow-line"/>
+                            <g transform="translate(60,22)"><circle r="13" fill="#0284c7"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">I</text></g>
+                            <g transform="translate(180,22)"><circle r="13" fill="#0f766e"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">II</text></g>
+                            <g transform="translate(300,22)"><circle r="13" fill="#d97706"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">III</text></g>
+                            <g transform="translate(420,22)"><circle r="13" fill="#9333ea"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">IV</text></g>
+                            <g transform="translate(540,22)"><circle r="13" fill="#e11d48"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">V</text></g>
+                            <g transform="translate(660,22)"><circle r="13" fill="#059669"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">✓</text></g>
+                        </svg>
+                        <div class="grid grid-cols-6 text-[9.5px] font-bold text-slate-600 -mt-1">
+                            <span>Fundamentos</span>
+                            <span>Postulación</span>
+                            <span>Tutela y Depur.</span>
+                            <span>Prueba y Fallo</span>
+                            <span>Impugnación</span>
+                            <span>Caso Integral</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banda Inferior Contrastante -->
+                <div class="w-full bg-slate-800 text-white py-3 px-8 flex flex-col items-center justify-center shrink-0">
+                    <div class="w-24 h-1 bg-teal-400 rounded-full mb-1.5"></div>
+                    <p class="text-xs sm:text-sm font-academic italic text-slate-200 max-w-4xl">
+                        «El proceso familiar no es un trámite para llegar a una sentencia; es una garantía constitucional (Art. 115 CPE).»
+                    </p>
+                    <p class="text-[11px] text-amber-300 font-semibold mt-1 tracking-wide">
+                        Desarrollo académico de la sesión · M.Sc. Alberto Mercado Carrasco
+                    </p>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 1: INTRODUCCIÓN · ECOSISTEMA DEL CASO ROJAS CÉSPEDES
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="Introducción · El caso Rojas Céspedes">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-sky-700 font-bold text-[10px] uppercase tracking-wider block">Introducción · Caso Hipotético Transversal</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="users" class="w-5 h-5 text-sky-700 animate-float"></i> EL PROCESO FAMILIAR COMO GARANTÍA Y EL CASO ROJAS CÉSPEDES
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-sky border px-2.5 py-0.5 rounded-full text-sky-950">Matrimonio 2012 · Separación 2025</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- SVG UNIFICADO: ECOSISTEMA FAMILIAR + 6 COMPLICACIONES PROCESALES EN CADENA -->
+                    <div class="anim-item delay-1 flex-1 flex items-center justify-center min-h-0">
+                        <svg viewBox="0 0 980 265" class="w-full h-full max-h-[270px]">
+                            <!-- Líneas conectoras del ecosistema familiar (Izquierda) -->
+                            <line x1="215" y1="130" x2="95"  y2="55"  stroke="#0284c7" stroke-width="2.2" class="flow-line"/>
+                            <line x1="215" y1="130" x2="335" y2="55"  stroke="#d97706" stroke-width="2.2" class="flow-line"/>
+                            <line x1="215" y1="130" x2="95"  y2="205" stroke="#059669" stroke-width="2.2" class="flow-line"/>
+                            <line x1="215" y1="130" x2="335" y2="205" stroke="#9333ea" stroke-width="2.2" class="flow-line"/>
+
+                            <!-- Conector hacia la ruta de crisis procesal (Derecha) -->
+                            <line x1="395" y1="130" x2="462" y2="130" stroke="#e11d48" stroke-width="3" class="flow-line-fast"/>
+                            <polygon points="457,124 468,130 457,136" fill="#e11d48"/>
+
+                            <!-- Núcleo Central del Caso -->
+                            <circle cx="215" cy="130" r="46" fill="#0f4c81" stroke="#ffffff" stroke-width="3"/>
+                            <text x="215" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fde68a">ROJAS</text>
+                            <text x="215" y="136" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">CÉSPEDES</text>
+                            <text x="215" y="150" text-anchor="middle" font-size="8" fill="#bae6fd">Cbba · Divorcio</text>
+
+                            <!-- Nodo 1: Carla -->
+                            <rect x="8" y="16" width="165" height="62" rx="10" fill="#eef7fd" stroke="#0284c7" stroke-width="1.8"/>
+                            <text x="90" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c4a6e">Carla Céspedes</text>
+                            <text x="90" y="49" text-anchor="middle" font-size="8.8" fill="#334155">Vive en Cbba con hijos.</text>
+                            <text x="90" y="62" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0369a1">Pide: guarda, Bs 2.500, visitas</text>
+
+                            <!-- Nodo 2: Marcelo -->
+                            <rect x="255" y="16" width="165" height="62" rx="10" fill="#fef9e8" stroke="#d97706" stroke-width="1.8"/>
+                            <text x="337" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">Marcelo Rojas</text>
+                            <text x="337" y="49" text-anchor="middle" font-size="8.8" fill="#334155">Vive en Quillacollo.</text>
+                            <text x="337" y="62" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45309">Comerciante informal</text>
+
+                            <!-- Nodo 3: Hijos -->
+                            <rect x="8" y="182" width="165" height="62" rx="10" fill="#edf9f2" stroke="#059669" stroke-width="1.8"/>
+                            <text x="90" y="200" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">Valentina (9) y Mateo (5)</text>
+                            <text x="90" y="215" text-anchor="middle" font-size="8.8" fill="#334155">No son parte, pero la</text>
+                            <text x="90" y="228" text-anchor="middle" font-size="8.5" font-weight="700" fill="#047857">sentencia decide su vida</text>
+
+                            <!-- Nodo 4: Bienes -->
+                            <rect x="255" y="182" width="165" height="62" rx="10" fill="#f7f2fe" stroke="#9333ea" stroke-width="1.8"/>
+                            <text x="337" y="200" text-anchor="middle" font-size="10.5" font-weight="800" fill="#581c87">Patrimonio Ganancial</text>
+                            <text x="337" y="215" text-anchor="middle" font-size="8.8" fill="#334155">Casa en Sacaba +</text>
+                            <text x="337" y="228" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6b21a8">Camioneta a nombre de él</text>
+
+                            <!-- DERECHA: LAS 6 COMPLICACIONES PROCESALES EN CADENA -->
+                            <rect x="470" y="8" width="504" height="248" rx="14" fill="#fff1f2" stroke="#fecdd3" stroke-width="2"/>
+                            <text x="722" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">6 EPISODIOS CRÍTICOS QUE RECORREREMOS HOY</text>
+
+                            <!-- 6 Tarjetas numeradas -->
+                            <g font-size="9.3" fill="#1e293b">
+                                <rect x="484" y="40" width="232" height="60" rx="8" fill="#ffffff" stroke="#fda4af"/>
+                                <text x="494" y="57" font-weight="800" fill="#be123c">1. Abogado de Oficio y Competencia</text>
+                                <text x="494" y="72">Marcelo no contesta; abogado de oficio se</text>
+                                <text x="494" y="85">«allana a todo». Luego alega Quillacollo.</text>
+
+                                <rect x="728" y="40" width="232" height="60" rx="8" fill="#ffffff" stroke="#fda4af"/>
+                                <text x="738" y="57" font-weight="800" fill="#be123c">2. Cautelar Genérica sin Inscripción</text>
+                                <text x="738" y="72">«Prohibición de disponer gananciales»</text>
+                                <text x="738" y="85">no inscrita → Marcelo vende la camioneta.</text>
+
+                                <rect x="484" y="112" width="232" height="60" rx="8" fill="#ffffff" stroke="#fda4af"/>
+                                <text x="494" y="129" font-weight="800" fill="#be123c">3. Prueba de Ingresos Informales</text>
+                                <text x="494" y="144">Carla afirma Bs 12.000 pero no tiene</text>
+                                <text x="494" y="157">boletas ni registros contables de Marcelo.</text>
+
+                                <rect x="728" y="112" width="232" height="60" rx="8" fill="#ffffff" stroke="#fda4af"/>
+                                <text x="738" y="129" font-weight="800" fill="#be123c">4. Sentencia Incompleta</text>
+                                <text x="738" y="144">Declara divorcio, guarda y Bs 2.000,</text>
+                                <text x="738" y="157">pero omite fijar el régimen de visitas.</text>
+
+                                <rect x="484" y="184" width="232" height="60" rx="8" fill="#ffffff" stroke="#fda4af"/>
+                                <text x="494" y="201" font-weight="800" fill="#be123c">5. Notificación en Tablero y Apremio</text>
+                                <text x="494" y="216">Liquidación notificada en tablero pese a</text>
+                                <text x="494" y="229">domicilio conocido → Marcelo detenido.</text>
+
+                                <rect x="728" y="184" width="232" height="60" rx="8" fill="#ffffff" stroke="#fda4af"/>
+                                <text x="738" y="201" font-weight="800" fill="#be123c">6. Casación y Casa de Sacaba</text>
+                                <text x="738" y="216">Marcelo intenta ir al TSJ. Carla quiere</text>
+                                <text x="738" y="229">dividir la casa sin iniciar otro juicio.</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="anim-item delay-2 bg-slate-50 border border-slate-200 rounded-lg px-4 py-1.5 text-[10px] text-slate-700 flex items-center justify-between shrink-0">
+                        <span><strong>Garantías Constitucionales (Art. 115 CPE):</strong> Protección <em>oportuna y efectiva</em> (I) + <em>debido proceso y defensa</em> (II).</span>
+                        <span class="font-bold text-teal-800">Una decisión al demandar determina el recurso final</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 2: UNIDAD I · 1.1 NATURALEZA Y PRINCIPIOS (ENGRANAJES)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-3.5 max-w-7xl mx-auto w-full h-full" data-title="1.1. Naturaleza de la norma y principios rectores">
+                <div class="flex items-center justify-between mb-1 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-sky-700 font-bold text-[10px] uppercase tracking-wider block">UNIDAD I. FUNDAMENTOS Y PRESUPUESTOS DEL PROCESO FAMILIAR</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="settings" class="w-5 h-5 text-sky-700 animate-sway"></i> 1.1. Naturaleza de la norma procesal familiar y principios rectores
+                        </h2>
+                    </div>
+                    <span class="text-[9.5px] font-bold pastel-teal border px-2.5 py-0.5 rounded-full text-teal-950">Arts. 219 y 220 Ley N.º 603</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- Artículo 219 + 4 Afirmaciones + Supletoriedad -->
+                    <div class="anim-item delay-1 grid grid-cols-1 lg:grid-cols-12 gap-2.5 shrink-0">
+                        <div class="lg:col-span-7 article-strip px-3 py-1.5">
+                            <span class="text-[9px] font-bold text-blue-900 uppercase block">Art. 219 Ley 603 (Naturaleza) · 4 Claves</span>
+                            <p class="article-quote text-[9.5px] leading-snug">
+                                «I. Las normas del proceso familiar son de <strong>orden público</strong>, de cumplimiento obligatorio y de carácter social. Se salvan aquellas normas de carácter <strong>facultativo y dispositivo</strong> libradas a la voluntad de las partes. II. [...] Constituyen el <strong>medio</strong> que garantiza la tutela jurisdiccional [...] III. No podrá negar la administración de justicia por falta o insuficiencia de la norma...»
+                            </p>
+                        </div>
+                        <div class="lg:col-span-5 pastel-sand border rounded-lg px-3 py-1.5 flex flex-col justify-center text-[9.5px] text-amber-950">
+                            <strong class="block mb-0.5 flex items-center gap-1"><i data-lucide="scale" class="w-3.5 h-3.5 text-amber-700"></i> Supletoriedad del CPC (AS 0741/2022 · 5 de octubre de 2022)</strong>
+                            <span>Primero se busca en la <strong>Ley 603 y sus principios</strong> (Tutela diferenciada, Berizonce). Solo ante <strong>vacío, oscuridad o imprecisión</strong> se acude a la Ley 439, pasando por el filtro familiar.</span>
+                        </div>
+                    </div>
+
+                    <!-- ENGRANAJES GRANDES ENGRANADOS: LOS 3 GRUPOS DE PRINCIPIOS DEL ART. 220 -->
+                    <div class="anim-item delay-2 flex-1 flex items-center justify-center min-h-0">
+                        <svg viewBox="0 0 980 215" class="w-full h-full max-h-[220px]">
+                            <defs>
+                                <path id="gearFam" d="
+                                    M -9,-60 L 9,-60 L 12,-47 A 48,48 0 0,1 24,-42 L 34,-50 L 47,-37 L 40,-26
+                                    A 48,48 0 0,1 46,-15 L 60,-11 L 60,11 L 46,15 A 48,48 0 0,1 40,26 L 47,37
+                                    L 34,50 L 24,42 A 48,48 0 0,1 12,47 L 9,60 L -9,60 L -12,47
+                                    A 48,48 0 0,1 -24,42 L -34,50 L -47,37 L -40,26 A 48,48 0 0,1 -46,15
+                                    L -60,11 L -60,-11 L -46,-15 A 48,48 0 0,1 -40,-26 L -47,-37 L -34,-50
+                                    L -24,-42 A 48,48 0 0,1 -12,-47 Z"/>
+                            </defs>
+
+                            <!-- Flechas de conexión entre los 3 engranajes y las tarjetas -->
+                            <line x1="255" y1="108" x2="345" y2="108" stroke="#0284c7" stroke-width="3" class="flow-line-fast"/>
+                            <polygon points="340,102 350,108 340,114" fill="#0284c7"/>
+
+                            <line x1="590" y1="108" x2="680" y2="108" stroke="#059669" stroke-width="3" class="flow-line-fast"/>
+                            <polygon points="675,102 685,108 675,114" fill="#059669"/>
+
+                            <!-- Engranaje 1: ¿Cómo se desarrolla? -->
+                            <g transform="translate(155, 108)">
+                                <g class="gear-cw" transform="scale(1.52)">
+                                    <use href="#gearFam" fill="#38bdf8" opacity="0.82"/>
+                                    <circle cx="0" cy="0" r="45" fill="#ffffff"/>
+                                </g>
+                                <text x="0" y="-26" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">1. ¿CÓMO AVANZA?</text>
+                                <text x="0" y="-10" text-anchor="middle" font-size="8.8" fill="#1e293b">Oralidad · Inmediación</text>
+                                <text x="0" y="4"   text-anchor="middle" font-size="8.8" fill="#1e293b">Impulso · Preclusión</text>
+                                <text x="0" y="20"  text-anchor="middle" font-size="9" font-weight="800" fill="#0284c7">No Formalismo (e)</text>
+                                <text x="0" y="33"  text-anchor="middle" font-size="7.8" fill="#475569">Art. 258.III (sin cita legal)</text>
+                            </g>
+
+                            <!-- Engranaje 2: ¿Con qué criterio decide? -->
+                            <g transform="translate(470, 108)">
+                                <g class="gear-ccw" transform="scale(1.58)">
+                                    <use href="#gearFam" fill="#f59e0b" opacity="0.82"/>
+                                    <circle cx="0" cy="0" r="45" fill="#ffffff"/>
+                                </g>
+                                <text x="0" y="-28" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">2. ¿CÓMO DECIDE?</text>
+                                <text x="0" y="-10" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">Verdad Material (c)</text>
+                                <text x="0" y="4"   text-anchor="middle" font-size="8" fill="#334155">Realidad fáctica (ingresos)</text>
+                                <text x="0" y="21"  text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">Trascendencia (d)</text>
+                                <text x="0" y="34"  text-anchor="middle" font-size="8" fill="#334155">Sin daño no hay nulidad</text>
+                            </g>
+
+                            <!-- Engranaje 3: ¿A quién protege? -->
+                            <g transform="translate(795, 108)">
+                                <g class="gear-cw" transform="scale(1.62)">
+                                    <use href="#gearFam" fill="#10b981" opacity="0.82"/>
+                                    <circle cx="0" cy="0" r="46" fill="#ffffff"/>
+                                </g>
+                                <text x="0" y="-32" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">3. ¿A QUIÉN PROTEGE?</text>
+                                <text x="0" y="-14" text-anchor="middle" font-size="8.8" fill="#1e293b">Protección Familias · Intercult.</text>
+                                <text x="0" y="2"   text-anchor="middle" font-size="9.2" font-weight="800" fill="#047857">Interés Superior NNA (k)</text>
+                                <text x="0" y="16"  text-anchor="middle" font-size="8" fill="#334155">Preeminencia y prioridad</text>
+                                <text x="0" y="30"  text-anchor="middle" font-size="8" font-weight="700" fill="#065f46">+ Perspectiva de Género</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Jurisprudencia Constitucional del Apartado -->
+                    <div class="anim-item delay-3 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[9.5px] shrink-0">
+                        <div class="pastel-mint border rounded-lg px-3 py-1.5 flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                            <span><strong>SCP 0746/2024-S1 (31 de diciembre de 2024):</strong> Evaluar el interés superior (OG N.º 14) exige <strong>garantías procesales</strong>; sin procedimiento deviene en arbitrariedad.</span>
+                        </div>
+                        <div class="pastel-violet border rounded-lg px-3 py-1.5 flex items-center gap-2">
+                            <i data-lucide="scale" class="w-4 h-4 text-purple-700 shrink-0"></i>
+                            <span><strong>SCP 0064/2018-S2 (15 de marzo de 2018):</strong> Obligación de juzgar con <strong>perspectiva de género</strong> (Art. 119.I CPE). Lista abierta del Art. 220 incluye Art. 180 CPE.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 3: UNIDAD I · 1.2 COMPETENCIA MATERIAL Y TERRITORIAL
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="1.2. Competencia material y territorial">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-sky-700 font-bold text-[10px] uppercase tracking-wider block">UNIDAD I. FUNDAMENTOS Y PRESUPUESTOS</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-sky-700 animate-float"></i> 1.2. Competencia material y territorial y su control de oficio
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-sky border px-2.5 py-0.5 rounded-full text-sky-950">Arts. 222 y 223 Ley N.º 603</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- SVG UNIFICADO: COMPETENCIA MATERIAL (222) vs TERRITORIAL (223) CONVERGIENDO EN EL CASO -->
+                    <div class="anim-item delay-1 flex-1 flex items-center justify-center min-h-0">
+                        <svg viewBox="0 0 980 245" class="w-full h-full max-h-[250px]">
+                            <!-- Bloque Izquierdo: Competencia Material (Art. 222) -->
+                            <rect x="6" y="6" width="465" height="155" rx="12" fill="#eef7fd" stroke="#0284c7" stroke-width="2"/>
+                            <text x="22" y="27" font-size="11.5" font-weight="800" fill="#0c4a6e">Competencia Material · Art. 222.I y IV</text>
+                            <text x="22" y="45" font-size="9.5" fill="#334155">• Jurisdicción familiar: <tspan font-weight="700" fill="#0369a1">improrrogable e indeclinable</tspan> (por materia, no territorio).</text>
+                            <text x="22" y="64" font-size="9.5" fill="#334155">• <tspan font-weight="700" fill="#0c4a6e">Regla de la Guarda (Art. 222.IV):</tspan> Juez Familiar si emerge de desvinculación</text>
+                            <text x="22" y="78" font-size="9.5" fill="#334155">  conyugal o excepcionalmente asistencia; demás casos → Juez de Niñez.</text>
+                            <rect x="20" y="90" width="437" height="58" rx="8" fill="#ffffff" stroke="#bae6fd"/>
+                            <text x="32" y="107" font-size="9.5" font-weight="800" fill="#0f766e">SCP 0394/2018-S4 (2 de agosto de 2018 · Sala Cuarta)</text>
+                            <text x="32" y="122" font-size="9" fill="#334155">Abuela con 3 nietos: cuando los niños están en familia ampliada sin guarda,</text>
+                            <text x="32" y="135" font-size="9" fill="#334155">el juez familiar flexibiliza requisitos para priorizar alimentación y salud.</text>
+
+                            <!-- Bloque Derecho: Competencia Territorial (Art. 223) -->
+                            <rect x="509" y="6" width="465" height="155" rx="12" fill="#edf9f2" stroke="#059669" stroke-width="2"/>
+                            <text x="525" y="27" font-size="11.5" font-weight="800" fill="#065f46">Competencia Territorial · Art. 223 (Razón Tuitiva)</text>
+                            <text x="525" y="45" font-size="9.5" font-weight="700" fill="#047857">3 Fueros Concurrentes A ELECCIÓN DEL DEMANDANTE (Par. I):</text>
+                            <!-- 3 Pastillas de fueros -->
+                            <rect x="525" y="54" width="136" height="34" rx="8" fill="#ffffff" stroke="#86efac"/>
+                            <text x="593" y="69" text-anchor="middle" font-size="8.8" font-weight="700" fill="#065f46">1. Último domicilio</text>
+                            <text x="593" y="81" text-anchor="middle" font-size="8.5" fill="#334155">conyugal (Cbba)</text>
+
+                            <rect x="671" y="54" width="136" height="34" rx="8" fill="#ffffff" stroke="#86efac"/>
+                            <text x="739" y="69" text-anchor="middle" font-size="8.8" font-weight="700" fill="#065f46">2. Residencia de</text>
+                            <text x="739" y="81" text-anchor="middle" font-size="8.5" fill="#334155">demandante (Carla)</text>
+
+                            <rect x="817" y="54" width="142" height="34" rx="8" fill="#ffffff" stroke="#86efac"/>
+                            <text x="888" y="69" text-anchor="middle" font-size="8.8" font-weight="700" fill="#065f46">3. Residencia de</text>
+                            <text x="888" y="81" text-anchor="middle" font-size="8.5" fill="#334155">demandado (Quillacollo)</text>
+
+                            <text x="525" y="108" font-size="9.2" fill="#334155">• Par. II–III: Pluralidad de demandados o en el exterior (residencia actor).</text>
+                            <text x="525" y="125" font-size="9.2" fill="#334155">• <tspan font-weight="700" fill="#065f46">Control de oficio (Par. IV y Art. 258.II):</tspan> Si no es competente, NO rechaza;</text>
+                            <text x="525" y="139" font-size="9.2" fill="#334155">  se inhibe en su 1ra actuación y remite al TDJ para reenvío.</text>
+
+                            <!-- Flechas hacia la Resolución del Caso Marcelo -->
+                            <line x1="238" y1="161" x2="238" y2="184" stroke="#0284c7" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="233,180 238,188 243,180" fill="#0284c7"/>
+                            <line x1="741" y1="161" x2="741" y2="184" stroke="#059669" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="736,180 741,188 746,180" fill="#059669"/>
+
+                            <!-- Caja Inferior: Aplicación al Caso Rojas Céspedes -->
+                            <rect x="6" y="188" width="968" height="52" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+                            <text x="24" y="208" font-size="10.5" font-weight="800" fill="#9f1239">Aplicación al Caso Rojas Céspedes (Doble rechazo a la objeción de Marcelo):</text>
+                            <text x="24" y="226" font-size="9.5" fill="#1e293b">(1) Fondo: Carla eligió válidamente Cochabamba (Art. 223.I y Juez Natural Art. 120.I CPE) y la guarda va con el divorcio (Art. 222.IV). (2) Oportunidad: La incompetencia se opone al contestar (Art. 253.I); llegó tarde.</text>
+                        </svg>
+                    </div>
+
+                    <div class="anim-item delay-2 debate-ribbon text-[10px] shrink-0">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-amber-700 shrink-0 animate-icon-pulse"></i>
+                        <span><strong>Pregunta para la estudiante:</strong> Si la regla territorial deja la elección al demandante, ¿podría ese diseño perjudicar a una madre demandada en Cochabamba cuando el padre elige demandar en otro departamento? ¿Qué principio usaría para corregir ese resultado sin desconocer el Art. 223.I?</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 4: UNIDAD II · 2.1 SISTEMA DE PROCESOS Y ELECCIÓN DE VÍA
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="2.1. Sistema de procesos familiares y elección de vía">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-teal-700 font-bold text-[10px] uppercase tracking-wider block">UNIDAD II. POSTULACIÓN Y ELECCIÓN DE LA VÍA</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="git-fork" class="w-5 h-5 text-teal-700 animate-sway"></i> 2.1. El sistema de procesos familiares y la elección de la vía
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-teal border px-2.5 py-0.5 rounded-full text-teal-950">Art. 420 · La vía la fija la Ley</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- Artículo 420 Verbatim -->
+                    <div class="anim-item delay-1 article-strip !border-l-teal-700 px-3.5 py-1.5 shrink-0">
+                        <p class="article-quote text-[10px] leading-snug">
+                            <strong>Art. 420 (Sistema de procesos):</strong> «I. El sistema de procesos en materia familiar está constituido por el <strong>proceso ordinario</strong>, el <strong>proceso extraordinario</strong> y el <strong>proceso de resolución inmediata</strong>. II. Las pretensiones innominadas en materia familiar, serán tramitadas en proceso ordinario.»
+                        </p>
+                    </div>
+
+                    <!-- AUTOPISTA DE 3 CARRILES EN SVG UNIFICADO -->
+                    <div class="anim-item delay-2 flex-1 flex items-center justify-center min-h-0">
+                        <svg viewBox="0 0 980 205" class="w-full h-full max-h-[210px]">
+                            <!-- Líneas conectoras de salida desde cada carril -->
+                            <line x1="312" y1="68" x2="340" y2="68" stroke="#64748b" stroke-width="2" class="flow-line"/>
+                            <line x1="640" y1="68" x2="668" y2="68" stroke="#64748b" stroke-width="2" class="flow-line"/>
+
+                            <!-- Carril 1: Ordinario -->
+                            <rect x="6" y="6" width="306" height="126" rx="12" fill="#f1f5fe" stroke="#4f46e5" stroke-width="2"/>
+                            <rect x="6" y="6" width="306" height="28" rx="12" fill="#4f46e5"/>
+                            <text x="159" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1. ORDINARIO (Art. 421)</text>
+                            <text x="20" y="50" font-size="9.5" fill="#1e293b">• Validez de actos / calidad de bienes.</text>
+                            <text x="20" y="65" font-size="9.5" fill="#1e293b">• Nulidad matrimonio/unión, gananciales,</text>
+                            <text x="20" y="79" font-size="9.5" fill="#1e293b">  bienes propios e <tspan font-weight="700">innominadas</tspan>.</text>
+                            <rect x="20" y="92" width="278" height="28" rx="6" fill="#ffffff" stroke="#c7d2fe"/>
+                            <text x="159" y="110" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3730a3">ÚNICO con Casación (Art. 432)</text>
+
+                            <!-- Carril 2: Extraordinario -->
+                            <rect x="337" y="6" width="306" height="126" rx="12" fill="#ecf9f8" stroke="#0f766e" stroke-width="2"/>
+                            <rect x="337" y="6" width="306" height="28" rx="12" fill="#0f766e"/>
+                            <text x="490" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2. EXTRAORDINARIO (Art. 434)</text>
+                            <text x="351" y="50" font-size="9.5" fill="#1e293b">• Estado de familia o subsistencia.</text>
+                            <text x="351" y="65" font-size="9.5" fill="#1e293b">• <tspan font-weight="700">Divorcio</tspan>, filiación, impugnación,</text>
+                            <text x="351" y="79" font-size="9.5" fill="#1e293b">  unión libre y asistencia familiar.</text>
+                            <rect x="351" y="92" width="278" height="28" rx="6" fill="#ffffff" stroke="#99f6e4"/>
+                            <text x="490" y="110" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">SIN Casación (Art. 444) · + Art. 212.II hijos</text>
+
+                            <!-- Carril 3: Resolución Inmediata -->
+                            <rect x="668" y="6" width="306" height="126" rx="12" fill="#edf9f2" stroke="#059669" stroke-width="2"/>
+                            <rect x="668" y="6" width="306" height="28" rx="12" fill="#059669"/>
+                            <text x="821" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3. RES. INMEDIATA (Art. 445)</text>
+                            <text x="682" y="50" font-size="9.5" fill="#1e293b">• Sin conflicto o conflicto mínimo.</text>
+                            <text x="682" y="65" font-size="9.5" fill="#1e293b">• Asistencia familiar cuando existe</text>
+                            <text x="682" y="79" font-size="9.5" fill="#1e293b">  acuerdo, voluntarios, patrimonio.</text>
+                            <rect x="682" y="92" width="278" height="28" rx="6" fill="#ffffff" stroke="#bbf7d0"/>
+                            <text x="821" y="110" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">Sin recurso ulterior (Art. 447) · Opos. 449</text>
+
+                            <!-- Conector hacia el dilema estratégico inferior -->
+                            <line x1="159" y1="132" x2="159" y2="150" stroke="#4f46e5" stroke-width="2.2" class="flow-line-fast"/>
+                            <line x1="490" y1="132" x2="490" y2="150" stroke="#0f766e" stroke-width="2.2" class="flow-line-fast"/>
+
+                            <!-- Dilema de la Casa de Sacaba + AS/0596/2022 -->
+                            <rect x="6" y="152" width="540" height="48" rx="10" fill="#fef9e8" stroke="#d97706" stroke-width="1.8"/>
+                            <text x="20" y="171" font-size="10" font-weight="800" fill="#92400e">Dilema Casa de Sacaba (Art. 421.c): Decidir la vía es decidir el recurso</text>
+                            <text x="20" y="187" font-size="9.2" fill="#334155">Ejecución del divorcio = más rápida pero SIN casación · Ordinario autónomo = más largo pero CON casación.</text>
+
+                            <rect x="558" y="152" width="416" height="48" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.8"/>
+                            <text x="572" y="171" font-size="10" font-weight="800" fill="#9f1239">Límite Innominadas · AS/0596/2022 (18 de agosto de 2022)</text>
+                            <text x="572" y="187" font-size="9.2" fill="#334155">Fraude procesal en adopción: va a Niñez, no a Familia (solo si es materia familiar).</text>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 5: UNIDAD II · 2.2 DEMANDA, CONTESTACIÓN Y ALLANAMIENTO
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="2.2. Demanda, contestación y allanamiento">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-teal-700 font-bold text-[10px] uppercase tracking-wider block">UNIDAD II. POSTULACIÓN Y ELECCIÓN DE LA VÍA</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="file-check-2" class="w-5 h-5 text-teal-700 animate-float"></i> 2.2. Demanda, contestación y allanamiento frente a derechos indisponibles
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-coral border px-2.5 py-0.5 rounded-full text-rose-900">Arts. 259, 261, 266, 269.III y 437.II</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- FLUJO DE BIFURCACIÓN DEL ALLANAMIENTO EN SVG UNIFICADO -->
+                    <div class="anim-item delay-1 flex-1 flex items-center justify-center min-h-0">
+                        <svg viewBox="0 0 980 235" class="w-full h-full max-h-[240px]">
+                            <!-- Conectores de flujo principal -->
+                            <line x1="205" y1="70" x2="250" y2="70" stroke="#0284c7" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="245,65 255,70 245,75" fill="#0284c7"/>
+
+                            <line x1="475" y1="70" x2="520" y2="70" stroke="#9333ea" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="515,65 525,70 515,75" fill="#9333ea"/>
+
+                            <!-- Bifurcación desde Art. 437.II -->
+                            <path d="M 655 70 C 685 70, 685 38, 718 38" fill="none" stroke="#059669" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="713,33 723,38 713,43" fill="#059669"/>
+
+                            <path d="M 655 70 C 685 70, 685 112, 718 112" fill="none" stroke="#e11d48" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="713,107 723,112 713,117" fill="#e11d48"/>
+
+                            <!-- Paso 1: Demanda -->
+                            <rect x="6" y="18" width="199" height="104" rx="12" fill="#eef7fd" stroke="#0284c7" stroke-width="1.8"/>
+                            <text x="105" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c4a6e">1. Demanda y Admisión</text>
+                            <text x="18" y="56" font-size="9" fill="#334155">• Requisitos (Art. 259).</text>
+                            <text x="18" y="71" font-size="9" fill="#334155">• Prueba doc. + oferta (261).</text>
+                            <text x="18" y="86" font-size="9" fill="#334155">• Admisión en 3d (Art. 266):</text>
+                            <text x="18" y="100" font-size="9" font-weight="700" fill="#0369a1">  advierte abogado de oficio.</text>
+
+                            <!-- Paso 2: Silencio / Falta de Contestación -->
+                            <rect x="256" y="18" width="219" height="104" rx="12" fill="#f7f2fe" stroke="#9333ea" stroke-width="1.8"/>
+                            <text x="365" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#581c87">2. Silencio (Art. 269.I y III)</text>
+                            <text x="268" y="56" font-size="9" fill="#334155">• Contestar es <tspan font-weight="700">carga</tspan>, no obligación.</text>
+                            <text x="268" y="71" font-size="9" fill="#334155">• Rebeldía: solo en ordinario (I).</text>
+                            <text x="268" y="86" font-size="9" font-weight="700" fill="#6b21a8">• Silencio NO es aceptación (III):</text>
+                            <text x="268" y="100" font-size="9" fill="#334155">  no rige CPC (AS 0741/2022).</text>
+
+                            <!-- Paso 3: Filtro Art. 437.II -->
+                            <rect x="526" y="28" width="129" height="84" rx="12" fill="#fef9e8" stroke="#d97706" stroke-width="2"/>
+                            <text x="590" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">ALLANAMIENTO</text>
+                            <text x="590" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">Art. 437.II</text>
+                            <text x="590" y="84" text-anchor="middle" font-size="8.2" fill="#334155">Acto de disposición</text>
+                            <text x="590" y="96" text-anchor="middle" font-size="8.2" fill="#334155">(Couture ≠ confesión)</text>
+
+                            <!-- Rama A: Disponibles -->
+                            <rect x="724" y="8" width="250" height="62" rx="10" fill="#edf9f2" stroke="#059669" stroke-width="1.8"/>
+                            <text x="738" y="26" font-size="10" font-weight="800" fill="#065f46">Derechos Disponibles → Sentencia</text>
+                            <text x="738" y="42" font-size="8.8" fill="#334155">Ej.: Desvinculación por el propio titular.</text>
+                            <text x="738" y="56" font-size="8.8" font-weight="700" fill="#be123c">¡PERO el abogado de oficio NO dispone!</text>
+
+                            <!-- Rama B: Indisponibles -->
+                            <rect x="724" y="80" width="250" height="66" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+                            <text x="738" y="98" font-size="10" font-weight="800" fill="#9f1239">Indisponibles → Continúa con Prueba</text>
+                            <text x="738" y="114" font-size="8.8" fill="#334155">Asistencia (Art. 110), guarda y visitas</text>
+                            <text x="738" y="128" font-size="8.8" fill="#334155">(Interés superior y opinión Art. 12 CDN).</text>
+
+                            <!-- Fila Inferior: Dos Reglas Clave -->
+                            <rect x="6" y="160" width="490" height="68" rx="10" fill="#fff3eb" stroke="#ea580c" stroke-width="1.8"/>
+                            <text x="20" y="179" font-size="10" font-weight="800" fill="#9a3412">Caso Rojas Céspedes: Allanamiento del Abogado de Oficio</text>
+                            <text x="20" y="196" font-size="9.2" fill="#334155">El abogado de oficio existe para defender al ausente, no para disponer de sus derechos</text>
+                            <text x="20" y="210" font-size="9.2" fill="#334155">sin instrucciones. El juez NO debió dictar sentencia inmediata; debía exigir prueba.</text>
+
+                            <rect x="510" y="160" width="464" height="68" rx="10" fill="#f1f5fe" stroke="#4f46e5" stroke-width="1.8"/>
+                            <text x="524" y="179" font-size="10" font-weight="800" fill="#3730a3">Contrademanda · Art. 270 y AS 815/2022 (26 de octubre de 2022)</text>
+                            <text x="524" y="196" font-size="9.2" fill="#334155">«Lo que no se postula no se decide» (22 cuentas excluidas sin reconvención en ordinario).</text>
+                            <text x="524" y="210" font-size="9.2" fill="#334155">En divorcio (extraordinario) no cabe reconvención; los hijos se resuelven por mandato legal.</text>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 6: UNIDAD III · 3.1 MEDIDAS PROVISIONALES Y CAUTELARES
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="3.1. Medidas provisionales y cautelares">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-amber-700 font-bold text-[10px] uppercase tracking-wider block">UNIDAD III. TUTELA PROVISIONAL Y DEPURACIÓN DEL PROCESO</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="shield" class="w-5 h-5 text-amber-700 animate-icon-pulse"></i> 3.1. Medidas provisionales y medidas cautelares
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-sand border px-2.5 py-0.5 rounded-full text-amber-950">Arts. 271, 274, 277 y 288 Ley N.º 603</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- Dos Tutelas Enlazadas por los 4 Rasgos Comunes -->
+                    <div class="anim-item delay-1 grid grid-cols-1 md:grid-cols-11 gap-2 items-stretch">
+                        <div class="md:col-span-5 pastel-mint border-2 border-emerald-300 rounded-xl p-3 motion-block">
+                            <div class="flex items-center justify-between mb-1">
+                                <strong class="text-xs text-emerald-950 flex items-center gap-1.5"><i data-lucide="heart-handshake" class="w-4 h-4 text-emerald-700"></i> Provisionales (Art. 271)</strong>
+                                <span class="text-[9px] bg-white px-2 py-0.5 rounded font-bold text-emerald-800">Miran a PERSONAS</span>
+                            </div>
+                            <p class="text-[9.5px] text-slate-700 leading-snug mb-1.5">
+                                Conservativas y temporales. Disminuyen efectos negativos de la disputa (Peyrano: <em>tutela anticipatoria</em>). Guarda, asistencia y visitas.
+                            </p>
+                            <div class="bg-white p-2 rounded-lg border border-emerald-200 text-[9px] text-slate-700">
+                                <strong class="text-emerald-900 block">SCP 0146/2024-S2 (2 de mayo de 2024 · La Paz)</strong>
+                                Inimpugnabilidad abre vía constitucional por NNA sin agotamiento; descarta <em>ultra petita</em> (271.II), pero obliga a pronunciarse sobre hechos decisivos.
+                            </div>
+                        </div>
+
+                        <!-- Puente Central: 4 Rasgos Comunes -->
+                        <div class="md:col-span-1 flex flex-col items-center justify-center gap-1 text-[8.5px] text-center font-bold text-teal-900">
+                            <svg class="w-10 h-5 hidden md:block" viewBox="0 0 50 20"><line x1="4" y1="10" x2="46" y2="10" stroke="#0f766e" stroke-width="2.5" class="flow-line-fast"/><polygon points="42,5 50,10 42,15" fill="#0f766e"/><polygon points="8,5 0,10 8,15" fill="#0f766e"/></svg>
+                            <span class="pastel-teal border px-1.5 py-1 rounded">Oficio<br>Sin caución<br>Inimpugn.<br>Art. 375</span>
+                        </div>
+
+                        <div class="md:col-span-5 pastel-sky border-2 border-sky-300 rounded-xl p-3 motion-block">
+                            <div class="flex items-center justify-between mb-1">
+                                <strong class="text-xs text-sky-950 flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-sky-700"></i> Cautelares (Arts. 274, 277, 288)</strong>
+                                <span class="text-[9px] bg-white px-2 py-0.5 rounded font-bold text-sky-800">Miran al PROCESO</span>
+                            </div>
+                            <p class="text-[9.5px] text-slate-700 leading-snug mb-1.5">
+                                Aseguran el cumplimiento de la sentencia (Calamandrei, 1936). «Indispensables» = <strong>proporcionalidad</strong>. Mandamiento con fuerza ejecutiva → exigir precisión (Art. 277).
+                            </p>
+                            <div class="bg-white p-2 rounded-lg border border-sky-200 text-[9px] text-slate-700">
+                                <strong class="text-sky-900 block">SCP 0407/2025-S3 (22 de mayo de 2025 · Santa Cruz)</strong>
+                                Cautelar amplia sobre empresa → conflicto de candados. Su alcance e incumplimiento se discuten ante el juez familiar, no en amparo.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aplicación a la Camioneta de Marcelo -->
+                    <div class="anim-item delay-2 pastel-coral border-2 border-rose-300 rounded-xl p-3 flex items-center gap-3 shrink-0">
+                        <div class="w-11 h-11 rounded-full bg-white border border-rose-200 flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="truck" class="w-5 h-5 text-rose-700 animate-sway"></i>
+                        </div>
+                        <div class="text-[10px] text-slate-700 leading-snug">
+                            <strong class="text-rose-950 block mb-0.5">¿Por qué se perdió la camioneta en el Caso Rojas Céspedes? (Arts. 277 y 288.II vs. Art. 285)</strong>
+                            (1) La orden fue genérica («prohibición de disponer gananciales»), sin identificar el vehículo por datos registrales (viola Art. 277). (2) Nadie la inscribió, y la prohibición de vender/gravar <strong>solo surte efectos desde su inscripción</strong> (Art. 288.II). Si el comprador fue de buena fe, Carla solo discutirá su valor en gananciales; si hubo colusión, deberá probarla.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 7: UNIDAD III · 3.2 EXCEPCIONES, INCIDENTES Y NULIDAD
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="3.2. Excepciones, incidentes y nulidad procesal">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-amber-700 font-bold text-[10px] uppercase tracking-wider block">UNIDAD III. DEPURACIÓN DEL PROCESO</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="filter" class="w-5 h-5 text-amber-700 animate-float"></i> 3.2. Excepciones, incidentes y nulidad procesal
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-peach border px-2.5 py-0.5 rounded-full text-orange-950">Arts. 248, 249, 252–257 Ley N.º 603</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- 3 Columnas Depuradoras -->
+                    <div class="anim-item delay-1 grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[9.5px]">
+                        <div class="pastel-sky border rounded-xl p-2.5 motion-block">
+                            <strong class="text-sky-950 text-[11px] block mb-1">1. Excepciones Previas (Art. 252)</strong>
+                            <p class="text-slate-700 leading-snug">Atacan la relación procesal en bloque (lista cerrada: dilatorias y perentorias). Se oponen <strong>al contestar</strong> (Art. 253.I) → Marcelo llegó tarde.</p>
+                        </div>
+                        <div class="pastel-sand border rounded-xl p-2.5 motion-block">
+                            <strong class="text-amber-950 text-[11px] block mb-1">2. Incidentes (Arts. 255–257)</strong>
+                            <p class="text-slate-700 leading-snug">Atacan un acto concreto en cualquier etapa. Fundados (255), plazo <strong>48 horas</strong> fuera de audiencia (256.b), <strong>no paralizan</strong> (257), costas si pierde (407.IV).</p>
+                        </div>
+                        <div class="pastel-violet border rounded-xl p-2.5 motion-block">
+                            <strong class="text-purple-950 text-[11px] block mb-1">3. Nulidad (Arts. 248.I y 249.II)</strong>
+                            <p class="text-slate-700 leading-snug">Acto válido si logra su <strong>finalidad</strong> sin causar <strong>indefensión directa</strong> (248.I) ni daño (220.d). Quien no reclama en la 1ra oportunidad <strong>convalida</strong> (249.II).</p>
+                        </div>
+                    </div>
+
+                    <!-- TENSIÓN JURISPRUDENCIAL EN EL APREMIO DE MARCELO (SVG CONECTADO) -->
+                    <div class="anim-item delay-2 flex-1 flex items-center justify-center min-h-0">
+                        <svg viewBox="0 0 980 148" class="w-full h-full max-h-[152px]">
+                            <line x1="435" y1="68" x2="545" y2="68" stroke="#e11d48" stroke-width="3" class="flow-line-fast"/>
+                            <polygon points="540,62 550,68 540,74" fill="#e11d48"/>
+                            <polygon points="440,62 430,68 440,74" fill="#e11d48"/>
+
+                            <!-- Caso A: SCP 0703/2018-S1 -->
+                            <rect x="6" y="6" width="424" height="134" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+                            <text x="22" y="26" font-size="10.5" font-weight="800" fill="#9f1239">Caso 1 · SCP 0703/2018-S1 (5 de noviembre de 2018)</text>
+                            <text x="22" y="42" font-size="9" font-weight="700" fill="#be123c">Reiterada en SCP 0592/2020-S2 (23 de octubre de 2020)</text>
+                            <text x="22" y="60" font-size="9.2" fill="#334155">• Notificación en tablero pese a domicilio conocido → apremio (Bs 73.900).</text>
+                            <text x="22" y="76" font-size="9.2" font-weight="700" fill="#1e293b">• Tutela DENEGADA (Subsidiariedad): vicios anteriores al apremio</text>
+                            <text x="22" y="90" font-size="9.2" font-weight="700" fill="#1e293b">  se reclaman primero vía INCIDENTE DE NULIDAD (Arts. 255–257).</text>
+                            <text x="22" y="116" font-size="9" font-weight="800" fill="#9f1239">→ Aplica a MARCELO: debió plantear incidente en 48h con urgencia.</text>
+
+                            <!-- Nodo Tensión -->
+                            <circle cx="490" cy="68" r="32" fill="#fef9e8" stroke="#d97706" stroke-width="2.5"/>
+                            <text x="490" y="65" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">TENSIÓN</text>
+                            <text x="490" y="78" text-anchor="middle" font-size="8" fill="#b45309">Vicio previo vs.</text>
+                            <text x="490" y="88" text-anchor="middle" font-size="8" fill="#b45309">Mandamiento</text>
+
+                            <!-- Caso B: SCP 0355/2026-S3 -->
+                            <rect x="550" y="6" width="424" height="134" rx="12" fill="#edf9f2" stroke="#059669" stroke-width="2"/>
+                            <text x="566" y="26" font-size="10.5" font-weight="800" fill="#065f46">Caso 2 · SCP 0355/2026-S3 (6 de abril de 2026 · SCZ)</text>
+                            <text x="566" y="42" font-size="9" font-weight="700" fill="#047857">San Julián · Mandamiento librado antes de vencer plazo</text>
+                            <text x="566" y="60" font-size="9.2" fill="#334155">• Conminatoria (3d hábiles) vencía el 2 mayo (1 mayo feriado inhábil).</text>
+                            <text x="566" y="76" font-size="9.2" fill="#334155">• Mandamiento librado el mismo 2 mayo → <tspan font-weight="700">persiste vicio de origen</tspan>.</text>
+                            <text x="566" y="92" font-size="9.2" font-weight="700" fill="#065f46">• Tutela CONCEDIDA en parte: anula mandamiento y ordena libertad</text>
+                            <text x="566" y="106" font-size="9.2" fill="#334155">  sin exigir incidente (notificación en secretaría válida, Art. 314.I).</text>
+                            <text x="566" y="124" font-size="8.8" font-weight="700" fill="#047857">→ Distinción propuesta: vicio en el propio mandamiento de apremio.</text>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 8: UNIDAD IV · 4.1 LA PRUEBA (PIPELINE DE 4 ESTACIONES)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="4.1. Oportunidad, carga, oficio y valoración de prueba">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-purple-700 font-bold text-[10px] uppercase tracking-wider block">UNIDAD IV. PRUEBA Y DECISIÓN</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="microscope" class="w-5 h-5 text-purple-700 animate-sway"></i> 4.1. Oportunidad, carga, prueba de oficio y valoración de la prueba
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-violet border px-2.5 py-0.5 rounded-full text-purple-950">Arts. 325, 328, 331, 332 y 356.II</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2.5 overflow-hidden">
+                    <!-- PIPELINE PROBATORIO DE 4 ESTACIONES CON CONECTORES ANIMADOS -->
+                    <div class="anim-item delay-1 relative grid grid-cols-1 md:grid-cols-4 gap-3 pt-1">
+                        <svg class="hidden md:block absolute top-1/2 left-10 right-10 w-[calc(100%-5rem)] h-2 -translate-y-1/2 pointer-events-none" viewBox="0 0 1000 10" preserveAspectRatio="none">
+                            <line x1="0" y1="5" x2="1000" y2="5" stroke="#9333ea" stroke-width="3" class="flow-line"/>
+                        </svg>
+
+                        <div class="z-10 pastel-sky border-2 border-sky-300 rounded-xl p-3 shadow-sm motion-block">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-sky-800 text-white text-[8.5px] font-bold">1. OPORTUNIDAD</span>
+                                <i data-lucide="calendar-clock" class="w-4 h-4 text-sky-700"></i>
+                            </div>
+                            <strong class="text-[10.5px] text-sky-950 block">Art. 325.II (Preclusión)</strong>
+                            <p class="text-[9.3px] text-slate-700 mt-1 leading-snug">Con demanda o contestación (salvo reciente obtención bajo juramento). Ordinario admite en preliminar (427.k); Extraordinario es estricto (439.II).</p>
+                        </div>
+
+                        <div class="z-10 pastel-violet border-2 border-purple-300 rounded-xl p-3 shadow-sm motion-block">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-purple-800 text-white text-[8.5px] font-bold">2. CARGA DINÁMICA</span>
+                                <i data-lucide="scale" class="w-4 h-4 text-purple-700"></i>
+                            </div>
+                            <strong class="text-[10.5px] text-purple-950 block">Art. 328.II–III (Peyrano)</strong>
+                            <p class="text-[9.3px] text-slate-700 mt-1 leading-snug">Juez puede pedir <strong>«mejor prueba»</strong> a quien puede aportarla (extractos de Marcelo). Filiación: carga a quien niega + pericia (Art. 30).</p>
+                        </div>
+
+                        <div class="z-10 pastel-teal border-2 border-teal-300 rounded-xl p-3 shadow-sm motion-block">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-teal-800 text-white text-[8.5px] font-bold">3. DE OFICIO</span>
+                                <i data-lucide="search" class="w-4 h-4 text-teal-700"></i>
+                            </div>
+                            <strong class="text-[10.5px] text-teal-950 block">Art. 331.I (Excepcional)</strong>
+                            <p class="text-[9.3px] text-slate-700 mt-1 leading-snug">Antes de audiencia de prueba; <strong>sin recurso</strong>. Informe social o bancos sin suplir sistemáticamente a la parte (imparcialidad).</p>
+                        </div>
+
+                        <div class="z-10 pastel-mint border-2 border-emerald-400 rounded-xl p-3 shadow-sm motion-block">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-800 text-white text-[8.5px] font-bold">4. VALORACIÓN</span>
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700"></i>
+                            </div>
+                            <strong class="text-[10.5px] text-emerald-950 block">Arts. 332 y 356.II</strong>
+                            <p class="text-[9.3px] text-slate-700 mt-1 leading-snug">Individual + integral (sana crítica, Couture). Obliga a valorar pruebas decisivas e indicios → <strong>presunción judicial</strong> sobre ingresos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Dos Precedentes Probatorios con Fechas Exactas -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 min-h-0">
+                        <div class="anim-item delay-2 pastel-sand border rounded-xl p-3 flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-1">
+                                <strong class="text-xs text-amber-950">SCP 0711/2021-S4 · Planilla no valorada (SCZ)</strong>
+                                <span class="text-[9px] bg-white px-2 py-0.5 rounded-full border font-bold text-amber-900">18 de noviembre de 2021</span>
+                            </div>
+                            <p class="text-[9.8px] text-slate-700 leading-snug">
+                                Tribunal de alzada aumentó asistencia de Bs 600 sin valorar la planilla de sueldo del padre. <strong>Tutela concedida:</strong> la omisión valorativa sobre capacidad económica lesiona la motivación probatoria (Art. 332); ordenó dictar nueva resolución.
+                            </p>
+                        </div>
+
+                        <div class="anim-item delay-3 pastel-indigo border rounded-xl p-3 flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-1">
+                                <strong class="text-xs text-indigo-950">AS 0360/2026 · Separación de hecho (Chuquisaca)</strong>
+                                <span class="text-[9px] bg-white px-2 py-0.5 rounded-full border font-bold text-indigo-900">27 de marzo de 2026</span>
+                            </div>
+                            <p class="text-[9.8px] text-slate-700 leading-snug">
+                                Sala Civil casó en parte por distorsión de prueba y verdad material: <strong>la separación de hecho pone fin a la comunidad de gananciales</strong> aunque siga el vínculo. <em>En nuestro caso:</em> la separación de 2025 define qué bienes son gananciales.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 9: UNIDAD IV · 4.2 RESOLUCIONES (ESCALERA DE AJEDREZ) Y CONGRUENCIA
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-3.5 max-w-7xl mx-auto w-full h-full" data-title="4.2. Resoluciones judiciales, motivación y congruencia">
+                <div class="flex items-center justify-between mb-1 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-purple-700 font-bold text-[10px] uppercase tracking-wider block">UNIDAD IV. PRUEBA Y DECISIÓN</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="crown" class="w-5 h-5 text-purple-700 animate-float"></i> 4.2. Tipos de resoluciones judiciales, motivación y congruencia de la sentencia
+                        </h2>
+                    </div>
+                    <span class="text-[9.5px] font-bold pastel-violet border px-2.5 py-0.5 rounded-full text-purple-950">El recurso depende de la resolución</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- FICHAS DE AJEDREZ: JERARQUÍA DE LAS 6 RESOLUCIONES JUDICIALES (DEL PEÓN AL REY) -->
+                    <div class="anim-item delay-1 bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                        <svg viewBox="0 0 900 176" class="w-full h-full max-h-[180px] block">
+                            <rect x="0" y="152" width="900" height="24" fill="#334155"/>
+                            <text x="450" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#fde68a" letter-spacing="1.2">ESCALA DE RESOLUCIONES JUDICIALES EN LA LEY N.º 603 (ARTS. 357 A 361 Y ALZADA)</text>
+
+                            <!-- 1. Peón: Decreto (Art. 357) -->
+                            <g transform="translate(82, 0)">
+                                <g class="chess-in-place">
+                                    <text x="0" y="20" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0284c7">1. Providencia</text>
+                                    <text x="0" y="32" text-anchor="middle" font-size="8" fill="#475569">Art. 357 · Impulso</text>
+                                    <circle cx="0" cy="40" r="3.2" fill="#0284c7"/>
+                                    <line x1="0" y1="43" x2="0" y2="90" stroke="#0284c7" stroke-width="2" class="flow-line-fast"/>
+                                    <circle cx="0" cy="93" r="3.2" fill="#0284c7"/>
+                                    <g fill="#0ea5e9">
+                                        <circle cx="0" cy="108" r="9"/>
+                                        <path d="M-9.5 119 Q0 115 9.5 119 L7.5 129 C12 140 16 146 18 150 L-18 150 C-16 146 -12 140 -7.5 129 Z"/>
+                                        <rect x="-20" y="150" width="40" height="4" rx="2"/>
+                                    </g>
+                                </g>
+                            </g>
+
+                            <!-- 2. Torre: Auto Interlocutorio (Art. 358) -->
+                            <g transform="translate(230, 0)">
+                                <g class="chess-in-place-d1">
+                                    <text x="0" y="20" text-anchor="middle" font-size="10.5" font-weight="800" fill="#65a30d">2. Interlocutorio</text>
+                                    <text x="0" y="32" text-anchor="middle" font-size="8" fill="#475569">Art. 358 · Trámite (5d)</text>
+                                    <circle cx="0" cy="40" r="3.2" fill="#65a30d"/>
+                                    <line x1="0" y1="43" x2="0" y2="85" stroke="#65a30d" stroke-width="2" class="flow-line-fast"/>
+                                    <circle cx="0" cy="88" r="3.2" fill="#65a30d"/>
+                                    <g fill="#84cc16">
+                                        <path d="M-14 97 h5.5 v5.5 h5 v-5.5 h7 v5.5 h5 v-5.5 h5.5 v12 h-28 Z"/>
+                                        <path d="M-11 109 h22 l-2 22 l6 19 h-30 l6 -19 Z"/>
+                                        <rect x="-20" y="150" width="40" height="4" rx="2"/>
+                                    </g>
+                                </g>
+                            </g>
+
+                            <!-- 3. Caballo: Auto Definitivo (Art. 360) -->
+                            <g transform="translate(378, 0)">
+                                <g class="chess-in-place-d2">
+                                    <text x="0" y="20" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d97706">3. Auto Definitivo</text>
+                                    <text x="0" y="32" text-anchor="middle" font-size="8" fill="#475569">Art. 360 · Fin sin fondo</text>
+                                    <circle cx="0" cy="40" r="3.2" fill="#d97706"/>
+                                    <line x1="0" y1="43" x2="0" y2="80" stroke="#d97706" stroke-width="2" class="flow-line-fast"/>
+                                    <circle cx="0" cy="83" r="3.2" fill="#d97706"/>
+                                    <g fill="#f59e0b">
+                                        <path d="M-12 150 C-14 136 -8 124 -4 116 L-14 119 C-18 119 -20 113 -15 108 L-4 99 L-6 90 L2 95 C11 97 17 108 16 123 C15 136 13 142 18 150 Z"/>
+                                        <rect x="-20" y="150" width="40" height="4" rx="2"/>
+                                    </g>
+                                </g>
+                            </g>
+
+                            <!-- 4. Alfil: Sentencia (Art. 361) -->
+                            <g transform="translate(526, 0)">
+                                <g class="chess-in-place-d3">
+                                    <text x="0" y="20" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9333ea">4. Sentencia</text>
+                                    <text x="0" y="32" text-anchor="middle" font-size="8" fill="#475569">Art. 361 · Fondo 1ª Inst.</text>
+                                    <circle cx="0" cy="40" r="3.2" fill="#9333ea"/>
+                                    <line x1="0" y1="43" x2="0" y2="75" stroke="#9333ea" stroke-width="2" class="flow-line-fast"/>
+                                    <circle cx="0" cy="78" r="3.2" fill="#9333ea"/>
+                                    <g fill="#a855f7">
+                                        <circle cx="0" cy="89" r="3.8"/>
+                                        <path d="M0 94 C10 101 12 114 6.5 123 L-6.5 123 C-12 114 -10 101 0 94 Z"/>
+                                        <line x1="2" y1="100" x2="7.5" y2="109" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+                                        <path d="M-9.5 123 h19 l-2 9 l8.5 18 h-32 l8.5 -18 Z"/>
+                                        <rect x="-20" y="150" width="40" height="4" rx="2"/>
+                                    </g>
+                                </g>
+                            </g>
+
+                            <!-- 5. Dama: Auto de Vista -->
+                            <g transform="translate(674, 0)">
+                                <g class="chess-in-place-d4">
+                                    <text x="0" y="20" text-anchor="middle" font-size="10.5" font-weight="800" fill="#e11d48">5. Auto de Vista</text>
+                                    <text x="0" y="32" text-anchor="middle" font-size="8" fill="#475569">2ª Instancia (Alzada)</text>
+                                    <circle cx="0" cy="40" r="3.2" fill="#e11d48"/>
+                                    <line x1="0" y1="43" x2="0" y2="70" stroke="#e11d48" stroke-width="2" class="flow-line-fast"/>
+                                    <circle cx="0" cy="73" r="3.2" fill="#e11d48"/>
+                                    <g fill="#f43f5e">
+                                        <circle cx="-13" cy="88" r="2.6"/><circle cx="-6.5" cy="84" r="2.6"/><circle cx="0" cy="82" r="2.8"/><circle cx="6.5" cy="84" r="2.6"/><circle cx="13" cy="88" r="2.6"/>
+                                        <path d="M-13 91 L-7.5 106 L-6.5 87 L-2 104 L0 85 L2 104 L6.5 87 L7.5 106 L13 91 L10.5 114 L-10.5 114 Z"/>
+                                        <path d="M-10.5 114 h21 l-2 16 l9.5 20 h-36 l9.5 -20 Z"/>
+                                        <rect x="-20" y="150" width="40" height="4" rx="2"/>
+                                    </g>
+                                </g>
+                            </g>
+
+                            <!-- 6. Rey: Auto Supremo -->
+                            <g transform="translate(822, 0)">
+                                <g class="chess-in-place-d5">
+                                    <text x="0" y="20" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">6. Auto Supremo</text>
+                                    <text x="0" y="32" text-anchor="middle" font-size="8" font-weight="700" fill="#0f766e">TSJ · Solo Ordinario</text>
+                                    <circle cx="0" cy="40" r="3.2" fill="#0f766e"/>
+                                    <line x1="0" y1="43" x2="0" y2="62" stroke="#0f766e" stroke-width="2.2" class="flow-line-fast"/>
+                                    <circle cx="0" cy="65" r="3.2" fill="#0f766e"/>
+                                    <g fill="#14b8a6">
+                                        <rect x="-2" y="71" width="4" height="12" rx="1"/>
+                                        <rect x="-6" y="75" width="12" height="3.8" rx="1"/>
+                                        <path d="M-12 87 C-12 81 12 81 12 87 L9.5 109 L-9.5 109 Z"/>
+                                        <rect x="-11" y="109" width="22" height="4.5" rx="2"/>
+                                        <path d="M-9.5 113.5 h19 l-2 16.5 l9.5 20 h-34 l9.5 -20 Z"/>
+                                        <rect x="-20" y="150" width="40" height="4" rx="2"/>
+                                    </g>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Congruencia + Complementación vs Apelación + 2 Imprecisiones -->
+                    <div class="anim-item delay-2 grid grid-cols-1 md:grid-cols-2 gap-3 text-[9.8px] flex-1 min-h-0">
+                        <div class="pastel-coral border rounded-xl p-3 flex flex-col justify-between">
+                            <div>
+                                <strong class="text-rose-950 text-xs block mb-1">Sentencia del Caso: Incongruencia Omisiva (Art. 361.III)</strong>
+                                <p class="text-slate-700 leading-snug">
+                                    La sentencia debe pronunciarse sobre pretensiones de fondo <strong>«e incluso las conexas»</strong> (motivación: Art. 361.II.e). Omitir el régimen de visitas pedido por Carla afecta el derecho de Valentina y Mateo.
+                                </p>
+                            </div>
+                            <p class="text-[9.5px] font-bold text-rose-900 bg-white p-1.5 rounded border border-rose-200 mt-1">
+                                Vía correcta: APELACIÓN, no complementación (Arts. 362–363: no altera el fondo; 24h si no asistió).
+                            </p>
+                        </div>
+
+                        <div class="pastel-slate border rounded-xl p-3 flex flex-col justify-between">
+                            <div>
+                                <strong class="text-slate-900 text-xs block mb-1">Dos Imprecisiones Técnicas del Código</strong>
+                                <ul class="text-slate-700 space-y-1.5 leading-snug">
+                                    <li><strong>1. Art. 360 («autos simples»):</strong> Categoría no definida en la ley → debe leerse como <em>autos interlocutorios</em>.</li>
+                                    <li><strong>2. Art. 446.III:</strong> Llama «Auto Definitivo» a lo que resuelve el fondo tras oposición en resolución inmediata.</li>
+                                </ul>
+                            </div>
+                            <p class="text-[9.5px] font-bold text-teal-900 bg-white p-1.5 rounded border border-slate-200 mt-1">
+                                Regla: clasificar por lo que la resolución <em>efectivamente decide</em>, no por su rótulo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 10: UNIDAD V · 5.1 REPOSICIÓN Y APELACIÓN
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="5.1. Reposición y apelación según cada proceso">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-rose-700 font-bold text-[10px] uppercase tracking-wider block">UNIDAD V. MEDIOS DE IMPUGNACIÓN</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="git-branch" class="w-5 h-5 text-rose-700 animate-sway"></i> 5.1. Reposición y apelación, con sus efectos según cada proceso
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-coral border px-2.5 py-0.5 rounded-full text-rose-900">Arts. 365–370, 378, 409.II y 443</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- Reglas Comunes + Reposición -->
+                    <div class="anim-item delay-1 grid grid-cols-1 md:grid-cols-12 gap-2.5 text-[9.5px] shrink-0">
+                        <div class="md:col-span-5 pastel-indigo border rounded-xl p-2.5">
+                            <strong class="text-indigo-950 block mb-0.5">Reglas Comunes (Arts. 365–367)</strong>
+                            <span>Agravio fundado (365). 4 medios: reposición, apelación, casación y compulsa (366). <strong>Prohibición de empeorar</strong> a NNA, discapacidad o adultos mayores (367).</span>
+                        </div>
+                        <div class="md:col-span-7 pastel-sky border rounded-xl p-2.5">
+                            <strong class="text-sky-950 block mb-0.5">Reposición · Recurso Horizontal (Arts. 368–370 y 330)</strong>
+                            <span>Contra decretos y autos interlocutorios (solo estos con alternativa de apelación). En audiencia: en el acto; fuera: <strong>3 días</strong>. En materia probatoria (<strong>Art. 330</strong>) solo reposición + efecto diferido.</span>
+                        </div>
+                    </div>
+
+                    <!-- 3 EFECTOS DE LA APELACIÓN EN FLUJO CONECTADO (SVG UNIFICADO) -->
+                    <div class="anim-item delay-2 flex-1 flex items-center justify-center min-h-0">
+                        <svg viewBox="0 0 980 155" class="w-full h-full max-h-[160px]">
+                            <line x1="312" y1="62" x2="338" y2="62" stroke="#e11d48" stroke-width="2.5" class="flow-line-fast"/>
+                            <line x1="642" y1="62" x2="668" y2="62" stroke="#e11d48" stroke-width="2.5" class="flow-line-fast"/>
+
+                            <!-- Efecto 1: Suspensivo -->
+                            <rect x="6" y="6" width="306" height="114" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+                            <text x="159" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">1. EFECTO SUSPENSIVO (Arts. 375, 378.I)</text>
+                            <text x="20" y="44" font-size="9.2" fill="#334155">• Sentencias o autos definitivos que ponen fin.</text>
+                            <text x="20" y="59" font-size="9.2" fill="#334155">• Juez pierde competencia (salvo <tspan font-weight="700">provisionales</tspan></text>
+                            <text x="20" y="73" font-size="9.2" fill="#334155">  <tspan font-weight="700">y cautelares</tspan>, que conserva).</text>
+                            <text x="20" y="92" font-size="9.2" font-weight="700" fill="#be123c">• Ordinario: 10d (431) · Extraord.: 5d (443.I)</text>
+
+                            <!-- Efecto 2: Devolutivo -->
+                            <rect x="337" y="6" width="306" height="114" rx="12" fill="#edf9f2" stroke="#059669" stroke-width="2"/>
+                            <text x="490" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">2. EFECTO DEVOLUTIVO (Arts. 376, 443.II)</text>
+                            <text x="351" y="44" font-size="9.2" fill="#334155">• El proceso continúa; remite copias legalizadas</text>
+                            <text x="351" y="59" font-size="9.2" fill="#334155">  (su omisión produce caducidad, Art. 388.III).</text>
+                            <text x="351" y="78" font-size="9.2" font-weight="700" fill="#047857">• Asistencia familiar probada (443.II)</text>
+                            <text x="351" y="94" font-size="9.2" fill="#334155">• + Ejecución provisional (Art. 409.II).</text>
+
+                            <!-- Efecto 3: Diferido -->
+                            <rect x="668" y="6" width="306" height="114" rx="12" fill="#fef9e8" stroke="#d97706" stroke-width="2"/>
+                            <text x="821" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">3. EFECTO DIFERIDO (Arts. 377, 378.II)</text>
+                            <text x="682" y="44" font-size="9.2" fill="#334155">• Solo para autos interlocutorios previstos.</text>
+                            <text x="682" y="59" font-size="9.2" fill="#334155">• Se anuncia, se cumple la resolución y se</text>
+                            <text x="682" y="73" font-size="9.2" fill="#334155">  fundamenta junto a la apelación de sentencia</text>
+                            <text x="682" y="87" font-size="9.2" fill="#334155">  (Art. 391).</text>
+
+                            <!-- Aplicación al caso -->
+                            <rect x="6" y="126" width="968" height="26" rx="8" fill="#1e293b"/>
+                            <text x="490" y="143" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fde68a">
+                                Caso Rojas Céspedes: Marcelo apela en 5 días (asistencia sigue en devolutivo/provisional) · Carla debe apelar o adherirse (Arts. 373 y 385) por las visitas.
+                            </text>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 11: UNIDAD V · 5.2 CASACIÓN Y COMPULSA
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="5.2. Casación y compulsa">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-rose-700 font-bold text-[10px] uppercase tracking-wider block">UNIDAD V. MEDIOS DE IMPUGNACIÓN</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="shield-ban" class="w-5 h-5 text-rose-700 animate-icon-pulse"></i> 5.2. Casación y compulsa
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-coral border px-2.5 py-0.5 rounded-full text-rose-900">Arts. 392, 432 y 444 Ley 603 · Arts. 279–280 CPC</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- DIAGRAMA DE PUERTA ABIERTA (ORDINARIO) vs MURO CERRADO (EXTRAORDINARIO) -->
+                    <div class="anim-item delay-1 grid grid-cols-1 md:grid-cols-12 gap-3 text-[9.8px]">
+                        <div class="md:col-span-5 pastel-mint border-2 border-emerald-300 rounded-xl p-3">
+                            <strong class="text-emerald-950 text-xs block mb-1 flex items-center gap-1.5"><i data-lucide="door-open" class="w-4 h-4 text-emerald-700"></i> Puerta Abierta: Solo Ordinario (Art. 432)</strong>
+                            <ul class="text-slate-700 space-y-1">
+                                <li>• <strong>En el fondo (Art. 393):</strong> Violación/error de ley o error de hecho/derecho en prueba.</li>
+                                <li>• <strong>En la forma (Art. 394.I):</strong> Normas esenciales <em>reclamadas oportunamente</em>.</li>
+                                <li>• Quien no apeló ni se adhirió no puede casar (Art. 395.II).</li>
+                            </ul>
+                        </div>
+
+                        <div class="md:col-span-4 pastel-coral border-2 border-rose-300 rounded-xl p-3">
+                            <strong class="text-rose-950 text-xs block mb-1 flex items-center gap-1.5"><i data-lucide="ban" class="w-4 h-4 text-rose-700"></i> Muro Cerrado: Extraordinario (Art. 444)</strong>
+                            <p class="article-quote text-[9.5px] bg-white p-1.5 rounded border-l-2 border-rose-600 mb-1">
+                                «Contra el Auto de Vista no procede recurso de casación.»
+                            </p>
+                            <p class="text-slate-700">Sin casación en divorcio, filiación, asistencia ni unión libre. El tribunal debe negarla (Art. 399.II).</p>
+                        </div>
+
+                        <div class="md:col-span-3 pastel-sand border-2 border-amber-300 rounded-xl p-3">
+                            <strong class="text-amber-950 text-xs block mb-1 flex items-center gap-1.5"><i data-lucide="redo-2" class="w-4 h-4 text-amber-700"></i> Compulsa (Vacío → CPC)</strong>
+                            <p class="text-slate-700 leading-snug">Arts. 279–280 CPC: negativa indebida de apelación/casación o efecto errado. Plazo: <strong>3 días</strong> ante la misma autoridad.</p>
+                        </div>
+                    </div>
+
+                    <!-- Dos Casos Reales del TSJ -->
+                    <div class="anim-item delay-2 grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 min-h-0 text-[9.8px]">
+                        <div class="pastel-sky border rounded-xl p-3 flex flex-col justify-between motion-block">
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <strong class="text-sky-950 text-xs">AS 720/2022 · Compulsa Ilegal (SCZ)</strong>
+                                    <span class="text-[9px] bg-white px-2 py-0.5 rounded-full border font-bold text-sky-900">30 de septiembre de 2022</span>
+                                </div>
+                                <p class="text-slate-700 leading-snug">
+                                    Asistencia familiar (Bs 4.000). Demandado planteó casación y luego compulsa cuestionando incluso el apellido. <strong>Sala Civil:</strong> compulsa <strong>ilegal</strong> (no hay casación en extraordinario); la paternidad se discute en impugnación de filiación (Art. 30).
+                                </p>
+                            </div>
+                            <span class="text-[9px] font-bold text-sky-900">→ Aplica a Marcelo: si intenta llegar al TSJ, su compulsa será ilegal.</span>
+                        </div>
+
+                        <div class="pastel-violet border rounded-xl p-3 flex flex-col justify-between motion-block">
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <strong class="text-purple-950 text-xs">AS 0555/2026-RI · Gananciales en Ejecución (SCZ)</strong>
+                                    <span class="text-[9px] bg-white px-2 py-0.5 rounded-full border font-bold text-purple-900">4 de mayo de 2026</span>
+                                </div>
+                                <p class="text-slate-700 leading-snug">
+                                    División de gananciales tramitada incidentalmente en ejecución de comprobación de unión libre (vivienda con 2 hijos con discapacidad). <strong>Recurso improcedente:</strong> ni el extraordinario ni la ejecución admiten casación; no eligió el ordinario del Art. 421.c.
+                                </p>
+                            </div>
+                            <span class="text-[9px] font-bold text-purple-900">→ Aplica a Carla: planificar la impugnación sobre la casa de Sacaba desde hoy.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 12: CIERRE · RESOLUCIÓN INTEGRAL Y MAPA JURISPRUDENCIAL
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-3.5 max-w-7xl mx-auto w-full h-full" data-title="Cierre · Resolución Integral y Jurisprudencia">
+                <div class="flex items-center justify-between mb-1 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-emerald-700 font-bold text-[10px] uppercase tracking-wider block">Cierre de la Sesión de Tutoría</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="award" class="w-5 h-5 text-emerald-700 animate-float"></i> RESOLUCIÓN INTEGRAL DEL CASO ROJAS CÉSPEDES Y JURISPRUDENCIA
+                        </h2>
+                    </div>
+                    <span class="text-[9.5px] font-bold pastel-mint border px-2.5 py-0.5 rounded-full text-emerald-950">14 Precedentes Verificados</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- Veredicto de 6 Puntos del Caso Rojas Céspedes -->
+                    <div class="anim-item delay-1 grid grid-cols-2 md:grid-cols-3 gap-2 text-[9px] shrink-0">
+                        <div class="pastel-sky border rounded-lg p-2">
+                            <strong class="text-sky-950 block">1. Competencia y Vía</strong>
+                            Cbba competente (223.I); Marcelo tardío (253.I). Divorcio extraordinario + hijos obligatorios (212.II).
+                        </div>
+                        <div class="pastel-violet border rounded-lg p-2">
+                            <strong class="text-purple-950 block">2. Allanamiento de Oficio</strong>
+                            Inválido sobre derechos de niños (437.II) y sin voluntad dispositiva del ausente; debía probarse.
+                        </div>
+                        <div class="pastel-coral border rounded-lg p-2">
+                            <strong class="text-rose-950 block">3. Provisionales y Camioneta</strong>
+                            Provisionales: responder hechos nuevos (0146/2024). Camioneta perdida por falta de precisión (277) e inscripción (288.II).
+                        </div>
+                        <div class="pastel-sand border rounded-lg p-2">
+                            <strong class="text-amber-950 block">4. Apremio y Prueba</strong>
+                            Tablero → incidente 48h (0703/2018), salvo defecto en mandamiento (0355/2026). Ingresos: mejor prueba (328.II) y presunción (356.II).
+                        </div>
+                        <div class="pastel-teal border rounded-lg p-2">
+                            <strong class="text-teal-950 block">5. Visitas y Apelación</strong>
+                            Incongruencia omisiva (361.III) → apelación, no complementación. Marcelo apela 5d; asistencia sigue devolutiva.
+                        </div>
+                        <div class="pastel-mint border rounded-lg p-2">
+                            <strong class="text-emerald-950 block">6. Casación y Casa Sacaba</strong>
+                            Sin casación en divorcio (444). Casa de Sacaba: elegir entre rapidez de ejecución o garantía del ordinario (421.c).
+                        </div>
+                    </div>
+
+                    <!-- Cuadro Compacto de las 14 Resoluciones con Fechas Exactas -->
+                    <div class="anim-item delay-2 bg-white border border-slate-200 rounded-xl p-2 flex-1 min-h-0 flex flex-col justify-center">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-1.5 text-[8.3px] leading-tight">
+                            <div class="bg-slate-50 border rounded p-1.5"><strong class="text-blue-900">SCP 0064/2018-S2</strong> (15 mar 2018)<br>Perspectiva de género.</div>
+                            <div class="bg-slate-50 border rounded p-1.5"><strong class="text-blue-900">SCP 0394/2018-S4</strong> (2 ago 2018)<br>Asistencia en familia ampliada.</div>
+                            <div class="bg-slate-50 border rounded p-1.5"><strong class="text-blue-900">SCP 0703/2018-S1</strong> (5 nov 2018)<br>Incidente previo al apremio (+ 0592/2020-S2, 23 oct 2020).</div>
+                            <div class="bg-slate-50 border rounded p-1.5"><strong class="text-blue-900">SCP 0711/2021-S4</strong> (18 nov 2021)<br>Omisión valorativa de planilla.</div>
+                            <div class="bg-slate-50 border rounded p-1.5"><strong class="text-blue-900">SCP 0146/2024-S2</strong> (2 may 2024)<br>Inimpugnabilidad y hechos decisivos.</div>
+                            <div class="bg-slate-50 border rounded p-1.5"><strong class="text-blue-900">SCP 0746/2024-S1</strong> (31 dic 2024)<br>Interés superior con garantías.</div>
+                            <div class="bg-slate-50 border rounded p-1.5"><strong class="text-blue-900">SCP 0407/2025-S3</strong> (22 may 2025)<br>Cautelar se discute ante juez familiar.</div>
+                            <div class="bg-slate-50 border rounded p-1.5"><strong class="text-emerald-800">SCP 0355/2026-S3</strong> (6 abr 2026)<br>Apremio antes de plazo: vicio de origen.</div>
+                            <div class="bg-slate-50 border rounded p-1.5"><strong class="text-teal-900">AS/0596/2022</strong> (18 ago 2022)<br>Innominada: fraude adopción a Niñez.</div>
+                            <div class="bg-slate-50 border rounded p-1.5"><strong class="text-teal-900">AS 720/2022</strong> (30 sep 2022)<br>Compulsa ilegal en extraordinario.</div>
+                            <div class="bg-slate-50 border rounded p-1.5"><strong class="text-teal-900">AS 0741/2022</strong> (5 oct 2022)<br>Supletoriedad CPC solo ante vacío.</div>
+                            <div class="bg-slate-50 border rounded p-1.5"><strong class="text-teal-900">AS 815/2022</strong> (26 oct 2022)<br>Lo no postulado no se decide.</div>
+                            <div class="bg-slate-50 border rounded p-1.5 md:col-span-2"><strong class="text-teal-900">AS 0360/2026</strong> (27 mar 2026 · Chuquisaca): Error de hecho en prueba; separación de hecho cesa gananciales.</div>
+                            <div class="bg-slate-50 border rounded p-1.5 md:col-span-2"><strong class="text-teal-900">AS 0555/2026-RI</strong> (4 may 2026 · SCZ): Sin casación en extraordinario ni en ejecución de gananciales.</div>
+                        </div>
+                    </div>
+
+                    <div class="anim-item delay-3 bg-slate-800 text-white rounded-lg px-4 py-1.5 text-[10px] text-center shrink-0">
+                        <strong>Lección Final:</strong> El proceso familiar se gana o se pierde en las decisiones tempranas: la vía elegida, la precisión de una cautelar y el reclamo oportuno de un vicio.
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Barra de Controles Inferior -->
+    <div id="controls-bar" class="mt-3 flex items-center gap-4 z-50">
+        <button onclick="prevSlide()" id="btn-prev" class="px-4 py-1.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-xs font-medium shadow flex items-center gap-1.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Anterior
+        </button>
+        <div class="text-[11px] text-slate-600 flex items-center font-medium">
+            Teclado: ← / → o Espacio
+            <span class="text-blue-900 ml-2 hidden sm:inline font-semibold">| Mueva el ratón para Láser</span>
+        </div>
+        <button onclick="nextSlide()" id="btn-next" class="px-4 py-1.5 bg-blue-900 hover:bg-blue-800 text-white rounded-lg text-xs font-medium shadow flex items-center gap-1.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            Siguiente <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </button>
+    </div>
+
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Puntero Láser interactivo sobre el área de presentación
+        const laser = document.getElementById('laser-pointer');
+        const stage = document.getElementById('presentation-stage');
+
+        document.addEventListener('mousemove', (e) => {
+            const rect = stage.getBoundingClientRect();
+            const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+            if (inside) {
+                laser.style.opacity = '1';
+                laser.style.left = e.clientX + 'px';
+                laser.style.top = e.clientY + 'px';
+            } else {
+                laser.style.opacity = '0';
+            }
+        });
+
+        // Navegación entre diapositivas
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progress-bar');
+        const slideCounter = document.getElementById('slide-counter');
+        const topSlideTitle = document.getElementById('top-slide-title');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+
+        function updateUI() {
+            const progress = totalSlides > 1 ? (currentSlide / (totalSlides - 1)) * 100 : 100;
+            progressBar.style.width = `${progress}%`;
+            slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            topSlideTitle.textContent = slides[currentSlide].getAttribute('data-title') || '';
+            btnPrev.disabled = currentSlide === 0;
+            btnNext.disabled = currentSlide === totalSlides - 1;
+        }
+
+        function showSlide(newIndex) {
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = newIndex;
+                void slides[currentSlide].offsetWidth;
+                slides[currentSlide].classList.add('active');
+                updateUI();
+            }
+        }
+
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'f' || e.key === 'F') {
+                e.preventDefault();
+                toggleFullscreen();
+            }
+        });
+
+        function toggleFullscreen() {
+            const icon = document.getElementById('fullscreen-icon');
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+                icon.setAttribute('data-lucide', 'minimize');
+            } else {
+                document.exitFullscreen().catch(() => {});
+                icon.setAttribute('data-lucide', 'maximize');
+            }
+            lucide.createIcons();
+        }
+
+        window.addEventListener('DOMContentLoaded', updateUI);
+    </script>
+</body>
+</html>
